@@ -1,0 +1,56 @@
+---
+research_movie_details:
+  description: Research and provide comprehensive information about {movie_name},
+    focusing on delivering extremely detailed plot summaries, cast information, character
+    descriptions, critical reception, and interesting trivia. Gather all necessary
+    information that will be used to create a novel adaptation.
+  expected_output: |-
+    A comprehensive movie research document in markdown format that includes:
+    1. **Movie Title & Basic Information** (Release year, director, main cast, genre, runtime)
+    2. **Extremely Detailed Plot Summary** - Complete scene-by-scene breakdown including all major plot points, character arcs, dialogue highlights, and story developments
+    3. **Character Analysis** - Detailed descriptions of all main characters, their motivations, relationships, and development arcs
+    4. **Setting & Atmosphere** - Description of locations, time period, visual style, and overall mood
+    5. **Themes & Symbolism** - Analysis of underlying themes and symbolic elements
+    6. **Critical Reception & Cultural Impact** - Reviews, awards, and cultural significance
+    7. **Production Details & Trivia** - Behind-the-scenes information and interesting facts
+
+    This research will serve as the foundation for creating a novel adaptation.
+  agent: movie_research_specialist
+create_complete_novel_adaptation:
+  description: Using the detailed movie research, transform {movie_name} into a complete
+    novel adaptation. Convert the entire movie into rich literary prose, expanding
+    scenes into detailed chapters with atmospheric descriptions, character development,
+    internal monologues, and enhanced dialogue. Transform visual elements into vivid
+    written descriptions and expand the story with literary depth while maintaining
+    the core plot and character arcs of the original film.
+  expected_output: |-
+    A complete novel adaptation in markdown format that includes:
+
+    **NOVEL STRUCTURE:**
+    1. **Title Page & Basic Info** - Novel title, original movie details, adaptation note
+    2. **Character Profiles** - Detailed character descriptions as they would appear in a novel
+    3. **Complete Novel Text** organized in chapters that include:
+
+    **CHAPTER BREAKDOWN:**
+    - **Atmospheric Opening** - Rich descriptions setting the scene and mood
+    - **Character Introduction** - Deep character development with internal thoughts
+    - **Expanded Dialogue** - Movie dialogue enhanced with literary conversation style
+    - **Visual-to-Prose Translation** - All visual elements converted to detailed written descriptions
+    - **Internal Monologues** - Character thoughts and motivations expanded beyond the film
+    - **Scene Expansion** - Movie scenes developed into full literary scenes with pacing and depth
+    - **Emotional Depth** - Character feelings and relationships explored in literary detail
+    - **Environmental Descriptions** - Settings brought to life through rich prose
+    - **Complete Story Arc** - Full novel structure from opening to climactic resolution
+
+    **LITERARY ELEMENTS:**
+    - Narrative voice and perspective
+    - Literary descriptions replacing visual cues
+    - Enhanced character development
+    - Expanded world-building
+    - Internal character conflicts and growth
+    - Rich prose style appropriate for the genre
+
+    Transform the entire movie experience into a complete readable novel that captures all plot points, character development, and emotional beats in literary form.
+  agent: movie_to_novel_adaptation_specialist
+  context:
+  - research_movie_details

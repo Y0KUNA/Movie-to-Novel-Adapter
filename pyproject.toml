@@ -1,0 +1,28 @@
+[project]
+name = "movie_to_novel_adapter"
+version = "0.1.0"
+description = "movie_to_novel_adapter using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[file-processing,litellm,tools]==1.14.4",
+    "exa-py",
+]
+
+[project.scripts]
+movie_to_novel_adapter = "movie_to_novel_adapter.main:run"
+run_crew = "movie_to_novel_adapter.main:run"
+train = "movie_to_novel_adapter.main:train"
+replay = "movie_to_novel_adapter.main:replay"
+test = "movie_to_novel_adapter.main:test"
+run_with_trigger = "movie_to_novel_adapter.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+
+[tool.uv]
+override-dependencies = ["litellm<=1.82.6"]
