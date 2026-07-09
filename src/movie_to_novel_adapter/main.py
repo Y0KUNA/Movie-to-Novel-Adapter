@@ -15,7 +15,7 @@ def run():
     inputs = {
         'movie_name': input("Enter the movie name: ")
     }
-    MovieToNovelAdapterCrew().crew().kickoff(inputs=inputs)
+    MovieToNovelAdapterCrew().crew().kickoff_async(inputs=inputs)
 
 
 def train():

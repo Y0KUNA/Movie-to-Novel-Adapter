@@ -14,7 +14,7 @@ load_dotenv()
 EXA_API_KEY = os.getenv("EXA_API_KEY")
 local_llm = LLM(
     model="ollama/gemma4:e2b",
-    base_url="http://localhost:11434",
+    base_url=os.getenv("OLLAMA_BASE_URL", "http://host.docker.internal:11434"),
 )
 @CrewBase
 class MovieToNovelAdapterCrew:

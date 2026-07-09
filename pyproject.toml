@@ -8,6 +8,8 @@ dependencies = [
     "crewai",
     "crewai-tools",
     "exa-py",
+    "fastapi",
+    "uvicorn"
 ]
 
 [project.scripts]
