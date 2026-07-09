@@ -11,8 +11,9 @@ def run():
     """
     Run the crew.
     """
+    
     inputs = {
-        'movie_name': 'sample_value'
+        'movie_name': input("Enter the movie name: ")
     }
     MovieToNovelAdapterCrew().crew().kickoff(inputs=inputs)
 

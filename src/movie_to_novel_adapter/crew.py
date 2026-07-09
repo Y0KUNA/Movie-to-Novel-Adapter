@@ -12,16 +12,15 @@ from dotenv import load_dotenv
 load_dotenv()
 
 EXA_API_KEY = os.getenv("EXA_API_KEY")
-
+local_llm = LLM(
+    model="ollama/gemma4:e2b",
+    base_url="http://localhost:11434",
+)
 @CrewBase
 class MovieToNovelAdapterCrew:
     """MovieToNovelAdapter crew"""
-
-    
     @agent
     def movie_research_specialist(self) -> Agent:
-        
-        
         return Agent(
             config=self.agents_config["movie_research_specialist"],
             
@@ -37,19 +36,10 @@ class MovieToNovelAdapterCrew:
             
             
             max_execution_time=None,
-            llm=LLM(
-                model="openai/gpt-4o-mini",
-                
-                
-            ),
-            
+            llm=local_llm,
         )
-        
-    
     @agent
     def movie_to_novel_adaptation_specialist(self) -> Agent:
-        
-        
         return Agent(
             config=self.agents_config["movie_to_novel_adaptation_specialist"],
             
@@ -65,17 +55,9 @@ class MovieToNovelAdapterCrew:
             
             
             max_execution_time=None,
-            llm=LLM(
-                model="openai/gpt-4o-mini",
-                
-                
-            ),
-            
+            llm=local_llm,
         )
-        
-    
 
-    
     @task
     def research_movie_details(self) -> Task:
         return Task(
@@ -105,7 +87,7 @@ class MovieToNovelAdapterCrew:
             process=Process.sequential,
             verbose=True,
 
-            chat_llm=LLM(model="openai/gpt-4o-mini"),
+            chat_llm=local_llm,
         )
 
 

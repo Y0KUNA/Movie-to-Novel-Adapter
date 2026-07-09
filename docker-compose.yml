@@ -1,0 +1,11 @@
+services:
+  movie-adapter:
+    build: .
+
+    volumes:
+      - ./src:/app/src
+      - ./knowledge:/app/knowledge
+
+    env_file:
+      - .env
+
